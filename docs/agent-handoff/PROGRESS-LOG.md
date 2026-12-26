@@ -3977,10 +3977,9 @@ The CLI-first work is merged and live on gmac. What is left of George's /goal of
 - Lost window ids (`daemon-background-priority`): #240, `896994a`. launchd's Background priority starved the daemon; the service was reinstalled as Standard and both Chrome windows matched yabai for 90 s.
 - 25 tabs reversed in 1.58 s, order verified (`b36-move-rate`).
 - `tmux-control` on PATH, and wmd uses it (wm-stack, bus n9Yg2OTtBQj4).
-- Release PR #234 merged, `0aa272b`.
+- Releases: tmux-control 0.5.0 (#234) and browser-tab 1.19.0 (#235, `ed7ef15`), deployed 02:24 AEDT; doctor clear, window ids right.
 
 ### Open
-- `ship-cli-first-run` · browser-tab-mcp: #235 (browser-tab 1.19.0) was waiting for its checks when this was written; deploy it once merged.
 - `repo-rename` · browser-tab-mcp: folder and GitHub repo still have the old name. Plan: `docs/agent-handoff/plans/2026-12-27-rename-app-control.md`.
 - ChatGPT's automatic naming correction is tested in code only: no `ws_browser_corrected` line live, since it already connects as `chatgpt`.
 - rest: `itemlog summary --all`
@@ -3994,7 +3993,7 @@ The CLI-first work is merged and live on gmac. What is left of George's /goal of
 `~/worktrees/browser-tab-mcp/cli-first`, branch `chore/rename-prep`. Main checkout on main.
 
 ### Resume
-Merge the prep PR, confirm #235 is released, run `pnpm deploy:local` on main, then step 2 of the rename plan.
+Nothing is running. On George's go to `rename-cutover-go`, follow the rename plan from step 1.
 
 ## History
 
