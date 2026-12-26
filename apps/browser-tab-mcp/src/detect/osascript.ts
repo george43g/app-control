@@ -14,7 +14,7 @@
 
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { envNum, withRetry } from "@george43g/robustness";
+import { envNum, warn, withRetry } from "@george43g/robustness";
 
 const execFileAsync = promisify(execFile);
 
@@ -136,25 +136,49 @@ export function osaQuote(value: string): string {
   return `"${value.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
 }
 
+/** Last pid seen per process name, for a probe that could not answer. */
+const lastPids = new Map<string, number>();
+
+function isAlive(pid: number): boolean {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (err) {
+    return (err as NodeJS.ErrnoException).code === "EPERM";
+  }
+}
+
 /**
  * pgrep-based process probe. Exact-name match so browser helper processes
  * ("Google Chrome Helper") don't count. Returns the first (main) pid.
  * Never launches the browser — this is the guard that keeps AppleScript
  * from auto-starting an app that isn't running.
+ *
+ * pgrep exits 1 for "no such process". Anything else (a timeout on a starved
+ * host) is no answer, not a no: reporting it as "not running" dropped the pid,
+ * and with it every window's cgWindowId. The last pid stands while it is alive.
  */
 export async function probeProcess(
   processName: string,
   signal?: AbortSignal,
+  { bin = "/usr/bin/pgrep", timeout = envNum("BROWSER_TAB_PROBE_TIMEOUT_MS", 10_000) } = {},
 ): Promise<{ running: boolean; pid: number | null }> {
   try {
-    const { stdout } = await execFileAsync("/usr/bin/pgrep", ["-x", processName], {
-      timeout: 2_000,
+    const { stdout } = await execFileAsync(bin, ["-x", processName], {
+      timeout,
       ...(signal ? { signal } : {}),
     });
     const first = stdout.trim().split("\n")[0] ?? "";
     const pid = Number.parseInt(first, 10);
+    if (Number.isFinite(pid)) lastPids.set(processName, pid);
     return { running: true, pid: Number.isFinite(pid) ? pid : null };
-  } catch {
+  } catch (err) {
+    const last = lastPids.get(processName);
+    if ((err as { code?: unknown }).code !== 1) {
+      warn("process_probe_failed", { processName, message: (err as Error).message });
+      if (last !== undefined && isAlive(last)) return { running: true, pid: last };
+    }
+    lastPids.delete(processName);
     return { running: false, pid: null };
   }
 }

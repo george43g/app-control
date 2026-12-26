@@ -25,9 +25,9 @@ describe("buildPlist", () => {
     expect(readKey(plist, "ThrottleInterval")).toBe("30");
   });
 
-  it("runs at load, in the background, under the given node and cli paths", () => {
+  it("runs at load, at standard priority, under the given node and cli paths", () => {
     expect(readKey(plist, "RunAtLoad")).toBe("true");
-    expect(readKey(plist, "ProcessType")).toBe("Background");
+    expect(readKey(plist, "ProcessType")).toBe("Standard");
     expect(plist).toContain("<string>/usr/local/bin/node</string>");
     expect(plist).toContain("<string>/opt/browser-tab/cli.js</string>");
     expect(plist).toContain("<string>daemon</string>");

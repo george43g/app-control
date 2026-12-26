@@ -147,6 +147,12 @@ A **single** bin, `browser-tab`, with subcommands (run `browser-tab --help`):
 | `logs` | recent server/daemon log lines (**dev-only** — the dispatcher refuses without `MCP_DEV=1`) |
 | `repl` (alias `console`) | interactive REPL over the in-process dispatcher |
 
+The macOS service runs at `Standard` priority. At `Background`, macOS starves it
+on a busy machine: its process checks time out and windows lose `cgWindowId`. A
+check that gets no answer now keeps the last pid that is still alive. After an
+update that changes the service file, run `browser-tab daemon install` with the
+same node binary: Automation permission belongs to that binary.
+
 ### Where each process writes its logs
 
 The NDJSON logger names its **directory** after the process's log prefix, so each kind of
