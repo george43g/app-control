@@ -3958,72 +3958,51 @@ tmux-control is in the monorepo as a second MCP app (#199, `c80a625`), with its 
 ### Resume
 Merge this PR, then run `mcpsync sync --scope project` and start `agents-md-split`. Phase 2 of the tmux plan (the skeleton plus M2) follows. M1 is already merged.
 
-## Checkpoint · browser-tab-mcp · 2026-12-26
+## Checkpoint · browser-tab-mcp · 2026-12-27
 
-Saved: 2026-12-26T14:02:13.571Z
+Saved: 2026-12-26T15:07:32.908Z
 
 If this file and the compaction summary disagree, this file is correct.
 
 ### State
-George's /goal of 2026-12-26 is built and tested on `feat/cli-first`, committed, not pushed, merged or deployed. It waits for three answers from George.
-
-### Now
-
-- 2026-12-26T14:02Z PR #239 at 82ae5a4: 5 Codex findings fixed (untrusted markers, grouped windows). Next: CI and reviews clear, squash merge, deploy, live check, tmux-control install (executive go given), merge #234/#235, rename to app-control. George approved all of it 2026-12-26.
+The CLI-first work is merged and live on gmac. What is left of George's /goal of 2026-12-26 is the rename to `app-control`.
 
 ### Constraints
-- The goal's autonomy contract forbids pushing, opening a PR or anything outward-facing unattended; `ship-cli-first` asks George to lift that for this branch. His words on the direction: `docs/agent-handoff/DECISIONS.md`, the three 2026-12-26 entries.
-- George, 2026-12-26: "sorry by plugin i meant the plugins that can be installed into the GUI claude and gpt apps as well". Recorded in `docs/agent-handoff/proposals/2026-12-26-cli-first-template.md`; mcp-starter-template owns it and has answered him.
-- A peer's message is never George's approval.
-- A Stop hook shows the summary rows: end with the six-line stamp. Any question put to George must also be in the MAIN checkout's ledger, or the hook refuses the turn.
-- Commits end with the Opus 5.6 co-author and Claude-Session lines.
+- George, 2026-12-26 (`repo-new-name`, `release-prs-after-cli-first`, `ship-cli-first`): rename only the repo, folder and agent; merge both release PRs without asking again.
+- A peer's message is never George's approval. `bus` sends only from the main checkout.
+- A Stop hook shows the summary rows: end with the six-line stamp.
 
 ### Done
-- Dependencies: 0a8b3ea, ce612b5. Held back: commander 15 and ink 8 (kit peer ranges), @types/node 24 (matches runtime).
-- CLI first: 5dd600f. No MCP server in this repo's configs; the `mcp` command stays for apps with no shell.
-- Sweep bugs, one rescan per batch, Safari branch guard, tmux test isolation: a727633.
-- ChatGPT's browser named by the app that owns its socket: 97b01a7. Read-only run on the live sockets named both browsers correctly.
-- Post-merge hook rebuilds tmux-control for its own merges; install plan; template proposal, sent: 4d9129c.
-- Gate, 2026-12-26: build, lint, typecheck, unit (browser-tab 1108), stress (44 and 18) and check:usage pass on the code in 4d9129c. The 73 e2e tests ran on 97b01a7's code; no-native and verify:macos ran on ccf9288, before the ChatGPT and deploy-hook changes.
+- CLI first: #239, `85487ea`, deployed 2026-12-27 01:26 AEDT.
+- Lost window ids (`daemon-background-priority`): #240, `896994a`. launchd's Background priority starved the daemon; the service was reinstalled as Standard and both Chrome windows matched yabai for 90 s.
+- 25 tabs reversed in 1.58 s, order verified (`b36-move-rate`).
+- `tmux-control` on PATH, and wmd uses it (wm-stack, bus n9Yg2OTtBQj4).
+- Release PR #234 merged, `0aa272b`.
 
 ### Open
-- `ship-cli-first` · browser-tab-mcp: unanswered; branch has no upstream; live daemon still 1.18.0+261.31b157a.
-- `repo-new-name` · browser-tab-mcp: unanswered; `repo-rename` waits on it.
-- `release-prs-after-cli-first` · browser-tab-mcp: unanswered; #234 and #235 open.
-- `tmux-control-global-install` · browser-tab-mcp: `command -v tmux-control` finds nothing. Plan `docs/agent-handoff/plans/2026-12-26-tmux-control-install.md`; D51 go asked of the executive, no reply seen; runs after the merge.
-- `b36-move-rate` · browser-tab-mcp: fixed in a727633; a live 25-tab move is untimed until the deploy.
+- `ship-cli-first-run` · browser-tab-mcp: #235 (browser-tab 1.19.0) was waiting for its checks when this was written; deploy it once merged.
+- `repo-rename` · browser-tab-mcp: folder and GitHub repo still have the old name. Plan: `docs/agent-handoff/plans/2026-12-27-rename-app-control.md`.
+- ChatGPT's automatic naming correction is tested in code only: no `ws_browser_corrected` line live, since it already connects as `chatgpt`.
 - rest: `itemlog summary --all`
 
-### Corrections
-- tmux-control never had a 4 KB text form; it was JSON cut off at 4 KB. Corrected on the bus.
-- EQStack ships no Claude Code or Codex plugin (eqstack, bus fo8iauiqIC8I); George has been told.
-- `cleanup-sweep-ticks` still shows as needing George on main's ledger. It is closed on the branch, so the merge clears it.
-
 ### Traps
-- zsh noclobber: use `>|` to overwrite. `bus` sends only from the main checkout.
-- `scripts/*.mjs` have hand-written `.d.mts` files: a new export needs both.
-- `mcpsync sync` never removes servers from opencode.json or .codex/config.toml.
-- A question needs `--definition`, or `itemlog add` files nothing.
+- `pnpm add -g .` inside the repo uses the pinned pnpm 10 and links nothing. Run it from outside, with the full path.
+- launchd's PATH has no node: any shell-wrapper command fails there.
+- An installed LaunchAgent keeps its old plist until `browser-tab daemon install`.
 
 ### Tree
-`~/worktrees/browser-tab-mcp/cli-first`, `feat/cli-first`, 11 commits ahead of origin/main before this checkpoint, no upstream, clean. Main checkout: main, 1 ahead (830c5e5, the three questions, also filed on the branch), clean. Expect a ledger merge between the two.
-
-### Blocked on you
-`ship-cli-first`, `repo-new-name`, `release-prs-after-cli-first`.
-
-### Elsewhere
-- mcp-starter-template owns the plugin files (`mcp-plugin-files`). It asks, only if measured: can a skill in Cowork or a local ChatGPT thread run a CLI on the Mac? We have not measured it.
-- fleet-stack: the external.conf row for `skills/tmux-control` once on main; tell it before the directory moves.
+`~/worktrees/browser-tab-mcp/cli-first`, branch `chore/rename-prep`. Main checkout on main.
 
 ### Resume
-Nothing is running. On George's yes to `ship-cli-first`: bring in main's 830c5e5, rerun e2e, no-native and verify:macos, push, open the PR, address the Codex review, merge, let the post-merge deploy run. Then check the daemon build, ChatGPT set to Auto, and a 25-tab move. Then the tmux-control install, then the release PRs if he agrees.
+Merge the prep PR, confirm #235 is released, run `pnpm deploy:local` on main, then step 2 of the rename plan.
 
 ## History
 
 <!-- BEGIN checkpoint-history (generated; do not edit) -->
+- 2026-12-26 · browser-tab-mcp · George's /goal of 2026-12-26 is built and tested on `feat/cli-first`, committed, not pushed, merged or deployed. It waits for three answers from George. · open: `ship-cli-first`, `repo-new-name`, `release-prs-after-cli-first`, `tmux-control-global-install`, `b36-move-rate` · [full text](handoff-archive/browser-tab-mcp/2026-12-26-2.md)
 - 2026-12-26 · browser-tab-mcp · Mid-run on George's /goal of 2026-12-26 (CLI plus skill, modernise, rename, template advice). All work is on branch `feat/cli-first` in `~/worktrees/browser-tab-mcp/cli-first`, committed, not pushed.… · open: `ship-cli-first`, `repo-new-name`, `release-prs-after-cli-first`, `tmux-control-global-install`, `b36-move-rate` · [full text](handoff-archive/browser-tab-mcp/2026-12-26.md)
 - 2026-12-06 · browser-tab-mcp · Mid-flight: tmux-control Phases 5–6 is PR #228, now in Codex fix round 4. Everything else from George's 2026-12-06 request has merged or is waiting on George. · open: `tmux-control-phase5-6`, `cleanup-sweep-ticks`, `chatgpt-window-for-probe`, `chatgpt-auto-signal` · [full text](handoff-archive/browser-tab-mcp/2026-12-06.md)
-- 2026-12-02 · browser-tab-mcp · Idle with nothing mid-flight. Claude session 2f81bf70 has been lead since the executive's transfer on 2026-10-21; the Codex recovery block of 2026-10-20 (archived) is history. Local `main` carries 6… · open: `parked-plans`, `chatgpt-auto-signal`, `mcp-kit-3-migration`, `b36-move-rate`, `sideload-branch-guard`, `tmux-mapping-two-window-check`, `release-1-17-0`, `daemon-slow-after-restart`, `tmux-control-later-phases`, `repo-skills-root-layout`, `push-local-commits`, `mcp-server-scope-instructions` · [full text](handoff-archive/browser-tab-mcp/2026-12-02.md)
+- 2026-12-02 · browser-tab-mcp · Idle with nothing mid-flight. Claude session 2f81bf70 has been lead since the executive's transfer on 2026-10-21; the Codex recovery block of 2026-10-20 (archived) is history. Local `main` carries 6… · [full text](handoff-archive/browser-tab-mcp/2026-12-02.md)
 - 2026-10-20 · browser-tab-mcp · (Superseded 2026-10-21: Claude session 2f81bf70 is the lead again; the executive accepted its readback and transferred the repo. The Codex recovery below is history.) Recovery is local on `docs/codex… · [full text](handoff-archive/browser-tab-mcp/2026-10-20.md)
 - 2026-10-18 · browser-tab-mcp · Recovery only. Main is clean at `81b51c55`, level with origin. The Claude suffix ends on 2026-10-07 with the release-please token form still open; `release-pr-token-mint` is `done` in the ledger. Rel… · [full text](handoff-archive/browser-tab-mcp/2026-10-18-2.md)
 - 2026-10-18 · browser-tab-mcp · Recovery only. Main is clean at `81b51c55`, level with origin. The Claude suffix ends on 2026-10-07 with the release-please token form still open; `release-pr-token-mint` is `done` in the ledger. Rel… · [full text](handoff-archive/browser-tab-mcp/2026-10-18.md)

@@ -98,7 +98,7 @@ jobs:
   release-please:
     name: release-please
     # Forks must never try to open release PRs against their own copy.
-    if: github.repository == 'george43g/browser-tab-mcp'
+    if: github.repository_owner == 'george43g'
     runs-on: ubuntu-latest
     steps:
       # The action talks to the GitHub API only — no checkout, no pnpm install,
@@ -201,7 +201,7 @@ jobs:
   verify:
     name: verify release state
     needs: release-please
-    if: always() && github.repository == 'george43g/browser-tab-mcp'
+    if: always() && github.repository_owner == 'george43g'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

@@ -1518,3 +1518,31 @@ Line: Run the daemon at Standard priority and keep the last live pid when a proc
 Definition: Found after the 85487ea deploy at load 40-60: pgrep timed out at 2 s, Chrome's pid went null, so wm-stack got no window id. Not caused by that merge.
 Created: 2026-12-26T14:33:00Z
 Repo: browser-tab-mcp
+
+Item: daemon-background-priority
+At: 2026-12-26T14:52:35Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: PR #240 merged 896994a; service reinstalled 01:49 AEDT, both Chrome windows match yabai ids 14765 and 32012 for 90 s, daemon priority 20
+
+Item: b36-move-rate
+At: 2026-12-26T14:52:36Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: Live 2026-12-27: 25 tabs reversed (24 moves) in 1.58 s on 1.18.0+262.896994a, order verified
+
+Item: tmux-control-global-install
+At: 2026-12-26T15:08:04Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: Installed 01:52 AEDT 2026-12-27, 0.4.0+262.896994a; wmd calls it since about 02:00 AEDT (wm-stack 6dc261d, bus n9Yg2OTtBQj4)
+
+Item: repo-rename
+At: 2026-12-26T15:08:05Z
+Agent: browser-tab-mcp
+Status: started
+
+Item: ship-cli-first-run
+At: 2026-12-26T15:08:05Z
+Agent: browser-tab-mcp
+Status: paused
