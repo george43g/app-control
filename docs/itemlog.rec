@@ -969,16 +969,18 @@ Ended: 2026-12-26T12:45:56Z
 
 Slug: ship-cli-first-run
 Type: task
-Status: paused
+Status: done
 Owner: browser-tab-mcp
 Title: Ship feat/cli-first
 Line: Push, review, merge, deploy and live-check the CLI-first branch, then merge release PRs 234 and 235.
 Definition: George said yes on 2026-12-26 (ship-cli-first, release-prs-after-cli-first).
 Created: 2026-12-26T12:45:57Z
-Updated: 2026-12-26T15:08:05Z
+Updated: 2026-12-26T15:24:10Z
 Repo: browser-tab-mcp
+Evidence: Live 2026-12-27 02:24 AEDT: 1.19.0+265.ed7ef15, doctor clear, both extensions connected, window ids 14765 and 32012; v1.19.0 and tmux-control v0.5.0 released
 Started: 2026-12-26T12:45:58Z
 Paused: 2026-12-26T15:08:05Z
+Ended: 2026-12-26T15:24:10Z
 
 Slug: daemon-background-priority
 Type: incident
