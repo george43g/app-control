@@ -995,6 +995,19 @@ Repo: browser-tab-mcp
 Evidence: PR #240 merged 896994a; service reinstalled 01:49 AEDT, both Chrome windows match yabai ids 14765 and 32012 for 90 s, daemon priority 20
 Ended: 2026-12-26T14:52:35Z
 
+Slug: rename-cutover-go
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: Rename this repo to app-control: when can you spend about ten minutes?
+Line: Say go when you are at the Mac: I do the move, you certify the new bus key and type two commands.
+Definition: On go I rename the GitHub repo and move the folder, leaving a link. George certifies the new bus key, then types /cd and /rename here. If Chrome drops the extension, he reloads it.
+Created: 2026-12-26T15:24:51Z
+Updated: 2026-12-26T15:24:51Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Say go when you have about ten minutes at the Mac (recommended: next time you sit down; nothing is waiting on it)
+
 %rec: Comment
 %doc: A note on an item, by an agent or George. Append-only.
 %mandatory: Item Author At Text
