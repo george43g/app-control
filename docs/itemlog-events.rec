@@ -1506,3 +1506,15 @@ Item: ship-cli-first-run
 At: 2026-12-26T12:45:58Z
 Agent: browser-tab-mcp
 Status: started
+
+Item: daemon-background-priority
+At: 2026-12-26T14:33:00Z
+Agent: browser-tab-mcp
+Type: incident
+Status: next
+Owner: browser-tab-mcp
+Title: Daemon at Background priority loses cgWindowId on a busy Mac
+Line: Run the daemon at Standard priority and keep the last live pid when a process check times out.
+Definition: Found after the 85487ea deploy at load 40-60: pgrep timed out at 2 s, Chrome's pid went null, so wm-stack got no window id. Not caused by that merge.
+Created: 2026-12-26T14:33:00Z
+Repo: browser-tab-mcp

@@ -974,6 +974,17 @@ Updated: 2026-12-26T12:45:58Z
 Repo: browser-tab-mcp
 Started: 2026-12-26T12:45:58Z
 
+Slug: daemon-background-priority
+Type: incident
+Status: next
+Owner: browser-tab-mcp
+Title: Daemon at Background priority loses cgWindowId on a busy Mac
+Line: Run the daemon at Standard priority and keep the last live pid when a process check times out.
+Definition: Found after the 85487ea deploy at load 40-60: pgrep timed out at 2 s, Chrome's pid went null, so wm-stack got no window id. Not caused by that merge.
+Created: 2026-12-26T14:33:00Z
+Updated: 2026-12-26T14:33:00Z
+Repo: browser-tab-mcp
+
 %rec: Comment
 %doc: A note on an item, by an agent or George. Append-only.
 %mandatory: Item Author At Text

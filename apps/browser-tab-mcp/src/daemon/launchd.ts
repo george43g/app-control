@@ -50,8 +50,13 @@ ${args}
   -->
   <key>ThrottleInterval</key>
   <integer>30</integer>
+  <!--
+    Not Background: macOS runs that at the lowest priority, so on a busy Mac
+    the daemon's own pgrep calls timed out and windows lost their cgWindowId.
+    Agents and the window manager wait on its answers.
+  -->
   <key>ProcessType</key>
-  <string>Background</string>
+  <string>Standard</string>
   <key>StandardOutPath</key>
   <string>${xmlEscape(`${logDir()}/daemon.out.log`)}</string>
   <key>StandardErrorPath</key>
