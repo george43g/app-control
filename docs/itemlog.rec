@@ -225,12 +225,14 @@ Ended: 2026-10-15T04:49:16Z
 
 Slug: b36-move-rate
 Type: task
-Status: later
+Status: done
 Owner: browser-tab-mcp
 Title: Measure why apply moves about one tab per 2s (B36 speed half)
 Created: 2026-10-15T04:49:16Z
-Updated: 2026-10-15T04:49:17Z
+Updated: 2026-12-26T14:52:36Z
 Repo: browser-tab-mcp
+Evidence: Live 2026-12-27: 25 tabs reversed (24 moves) in 1.58 s on 1.18.0+262.896994a, order verified
+Ended: 2026-12-26T14:52:36Z
 
 Slug: sideload-branch-guard
 Type: task
@@ -595,13 +597,15 @@ Ended: 2026-12-11T19:56:02Z
 
 Slug: tmux-control-global-install
 Type: task
-Status: next
+Status: done
 Owner: browser-tab-mcp
 Title: Install tmux-control on PATH via this repo's deploy (wm-stack's focus script will call it)
 Created: 2026-12-06T11:06:52Z
-Updated: 2026-12-16T23:04:37Z
+Updated: 2026-12-26T15:08:04Z
 Repo: browser-tab-mcp
 DependsOn: tmux-control-reachable
+Evidence: Installed 01:52 AEDT 2026-12-27, 0.4.0+262.896994a; wmd calls it since about 02:00 AEDT (wm-stack 6dc261d, bus n9Yg2OTtBQj4)
+Ended: 2026-12-26T15:08:04Z
 
 Slug: tmux-control-list-contract
 Type: task
@@ -876,13 +880,14 @@ Ended: 2026-12-26T11:42:48Z
 
 Slug: repo-rename
 Type: task
-Status: next
+Status: started
 Owner: browser-tab-mcp
 Title: Pick a new name for this repo
 Line: Propose a shorter name that covers reading app context and arranging windows
 Created: 2026-12-26T11:26:38Z
-Updated: 2026-12-26T11:26:38Z
+Updated: 2026-12-26T15:08:05Z
 Repo: browser-tab-mcp
+Started: 2026-12-26T15:08:05Z
 
 Slug: template-cli-first-proposal
 Type: task
@@ -964,26 +969,29 @@ Ended: 2026-12-26T12:45:56Z
 
 Slug: ship-cli-first-run
 Type: task
-Status: started
+Status: paused
 Owner: browser-tab-mcp
 Title: Ship feat/cli-first
 Line: Push, review, merge, deploy and live-check the CLI-first branch, then merge release PRs 234 and 235.
 Definition: George said yes on 2026-12-26 (ship-cli-first, release-prs-after-cli-first).
 Created: 2026-12-26T12:45:57Z
-Updated: 2026-12-26T12:45:58Z
+Updated: 2026-12-26T15:08:05Z
 Repo: browser-tab-mcp
 Started: 2026-12-26T12:45:58Z
+Paused: 2026-12-26T15:08:05Z
 
 Slug: daemon-background-priority
 Type: incident
-Status: next
+Status: done
 Owner: browser-tab-mcp
 Title: Daemon at Background priority loses cgWindowId on a busy Mac
 Line: Run the daemon at Standard priority and keep the last live pid when a process check times out.
 Definition: Found after the 85487ea deploy at load 40-60: pgrep timed out at 2 s, Chrome's pid went null, so wm-stack got no window id. Not caused by that merge.
 Created: 2026-12-26T14:33:00Z
-Updated: 2026-12-26T14:33:00Z
+Updated: 2026-12-26T14:52:35Z
 Repo: browser-tab-mcp
+Evidence: PR #240 merged 896994a; service reinstalled 01:49 AEDT, both Chrome windows match yabai ids 14765 and 32012 for 90 s, daemon priority 20
+Ended: 2026-12-26T14:52:35Z
 
 %rec: Comment
 %doc: A note on an item, by an agent or George. Append-only.
@@ -1221,3 +1229,13 @@ Item: cleanup-sweep-2026-12
 Author: browser-tab-mcp
 At: 2026-12-26T11:58:28Z
 Text: Anchor: its findings were fixed in commit a727633.
+
+Item: tmux-control-global-install
+Author: browser-tab-mcp
+At: 2026-12-26T14:53:56Z
+Text: 2026-12-27: installed on gmac (0.4.0+262.896994a, machine's pnpm 12, not the repo's pnpm 10). Plan steps 0 to 3 pass except launchd's short PATH: the wrapper cannot find node (rc 127). Stopped there per the executive's condition. Asked wm-stack to call the command with node on the child's PATH. repo-rename waits for that.
+
+Item: ship-cli-first-run
+Author: browser-tab-mcp
+At: 2026-12-26T15:08:05Z
+Text: paused: browser-tab-mcp started repo-rename (one started item per owner)

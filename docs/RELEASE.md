@@ -371,6 +371,11 @@ contract test — only their whitespace is release-please's business.
 
 ### Changing `extra-files` while a release PR is open
 
+> **Since 2026-12-27 the config sets `always-update: true`**, so every Release
+> run rebuilds an open release PR. Without it, merging one release PR left the
+> other in conflict over `.release-please-manifest.json` (#234, then #235). The
+> recovery below is for a PR that is still stale after a run.
+
 release-please decides whether to refresh an open release PR by comparing the
 **version and release notes** — *not* the set of files it would write. When they
 match it logs `PR #N remained the same` and leaves the branch untouched. So a
@@ -496,7 +501,7 @@ after differential `--dry-run` verification of the proposed branch name.
   (measured 2026-10-04). The release job's "Keep browser-tab as the Latest
   release" step re-points it at the highest `vX.Y.Z` on every run. It's
   idempotent, and a failure there only warns.
-- **Forks are excluded** via `if: github.repository == 'george43g/browser-tab-mcp'`.
+- **Forks are excluded** via `if: github.repository_owner == 'george43g'`.
 - **Manual run**: the workflow also accepts `workflow_dispatch` if you need to
   re-drive it without a new push.
 - **Never hand-edit `.release-please-manifest.json`** except to correct a

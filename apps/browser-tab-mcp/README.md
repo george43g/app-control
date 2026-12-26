@@ -24,7 +24,7 @@ so the bin installs and runs outside the workspace with only its real npm deps.
 
 ```bash
 pnpm build                                   # dist/ must exist first (no prepare hook)
-pnpm --filter @george43g/browser-tab-mcp exec pnpm add -g .   # or: cd apps/browser-tab-mcp && pnpm add -g .
+(cd ~ && pnpm add -g ~/repos/browser-tab-mcp/apps/browser-tab-mcp)   # not from inside the repo: its pinned pnpm 10 has another global store
 browser-tab --version
 browser-tab doctor                           # engine: ts, correlation: yabai (see note)
 browser-tab list                             # list open windows/tabs

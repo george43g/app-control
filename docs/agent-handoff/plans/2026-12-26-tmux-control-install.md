@@ -1,9 +1,9 @@
 # Put tmux-control on PATH
 
-> **STATUS 2026-12-26 — LIVE.** Written, not run. George agreed to the merge
-> (`ship-cli-first`) and the executive gave the D51 go (bus b062t4cAd2El), on
-> condition that someone other than the author reviews `feat/cli-first` first.
-> Item: `tmux-control-global-install`.
+> **STATUS 2026-12-27 — DONE.** Installed on gmac at 01:52 AEDT. The launchd
+> check failed (the wrapper needs `node` on PATH), so it stopped there. wm-stack
+> then made wmd call the command with node and tmux on the child's PATH, live
+> about 02:00 AEDT (its 6dc261d). Item: `tmux-control-global-install`.
 
 **Why:** its two callers build a path into this checkout by hand
 (`~/dotfiles/scripts/claude-notify-focus.sh:81`, wm-stack
@@ -16,8 +16,9 @@ the skill names it.
 
 0. Record main's commit before the merge, and `browser-tab --version`.
 1. `pnpm install --frozen-lockfile && pnpm build`
-2. `cd apps/tmux-control-mcp && pnpm add -g .` This is how browser-tab is
-   installed: pnpm links the package, so later builds are live with no reinstall.
+2. `cd ~ && pnpm add -g ~/repos/browser-tab-mcp/apps/tmux-control-mcp`, from
+   outside the repo: inside it, the pinned pnpm 10 writes to a different global
+   store and links nothing. pnpm links the package, so later builds are live.
 3. Verify from another directory:
    - `command -v tmux-control` is under `~/Library/pnpm`.
    - `tmux-control --version` ends in main's commit.
