@@ -161,7 +161,7 @@ function isAlive(pid: number): boolean {
 export async function probeProcess(
   processName: string,
   signal?: AbortSignal,
-  { bin = "/usr/bin/pgrep", timeout = 10_000 } = {},
+  { bin = "/usr/bin/pgrep", timeout = envNum("BROWSER_TAB_PROBE_TIMEOUT_MS", 10_000) } = {},
 ): Promise<{ running: boolean; pid: number | null }> {
   try {
     const { stdout } = await execFileAsync(bin, ["-x", processName], {

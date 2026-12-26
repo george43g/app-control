@@ -10,7 +10,7 @@
 import { chmodSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it, vi } from "vitest";
 import {
   OsaPermissionError,
   OsaTimeoutError,
@@ -56,6 +56,14 @@ describe.skipIf(process.platform === "win32")("probeProcess", () => {
     expect(await probeProcess("A", undefined, { bin: found })).toEqual(here);
     expect(await probeProcess("A", undefined, { bin: slow, timeout: 50 })).toEqual(here);
     expect(await probeProcess("A", undefined, { bin: broken })).toEqual(here);
+  });
+
+  it("takes its timeout from BROWSER_TAB_PROBE_TIMEOUT_MS", async () => {
+    vi.stubEnv("BROWSER_TAB_PROBE_TIMEOUT_MS", "50");
+    const started = Date.now();
+    expect((await probeProcess("D", undefined, { bin: slow })).running).toBe(false);
+    expect(Date.now() - started).toBeLessThan(4_000);
+    vi.unstubAllEnvs();
   });
 
   it("believes a plain no, and forgets the pid", async () => {
