@@ -3960,7 +3960,7 @@ Merge this PR, then run `mcpsync sync --scope project` and start `agents-md-spli
 
 ## Checkpoint · browser-tab-mcp · 2026-12-27
 
-Saved: 2026-12-29T12:13:40.627Z
+Saved: 2026-12-29T13:05:32.504Z
 
 If this file and the compaction summary disagree, this file is correct.
 
@@ -3969,7 +3969,7 @@ The CLI-first work is merged and live on gmac. What is left of George's /goal of
 
 ### Now
 
-- 2026-12-29T12:13Z Waiting for George to press prefix+U. Then: check bus whoami says app-control, post once, PR the ledger, tell ag-all, chase fleet-stack, wm-stack and executive, then drop the old-path links. Skill suggestions wait for George's choice.
+- 2026-12-29T13:05Z Rename finished and closed 2026-12-30: links removed, v1.19.1 deployed. Nothing in hand. Later items: old-inbox-alias-drop (12 January), tmux-test-shells-leak.
 
 ### Constraints
 - George, 2026-12-26 (`repo-new-name`, `release-prs-after-cli-first`, `ship-cli-first`): rename only the repo, folder and agent; merge both release PRs without asking again.

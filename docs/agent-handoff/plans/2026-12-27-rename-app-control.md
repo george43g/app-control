@@ -1,7 +1,7 @@
 # Rename the repo to app-control
 
-> **STATUS 2026-12-29 — done, except removing the old-path links, which waits for
-> fleet-stack, wm-stack and executive.** The link did not protect the browser
+> **STATUS 2026-12-30 — DONE.** The old-path links are gone. The old inbox is read
+> until 2027-01-12 (`old-inbox-alias-drop`). The link did not protect the browser
 > extension: PR 244 gave it a fixed id. George chose the name (`repo-new-name`). Item:
 > `repo-rename`. Follow the fleet skill `renaming-agents-and-repos`; this page
 > holds only what is specific to this repo.

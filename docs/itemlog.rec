@@ -880,14 +880,16 @@ Ended: 2026-12-26T11:42:48Z
 
 Slug: repo-rename
 Type: task
-Status: started
+Status: done
 Owner: app-control
 Title: Pick a new name for this repo
 Line: Repo, folder and session renamed to app-control; finish the relaunch, the notices and the old links
 Created: 2026-12-26T11:26:38Z
-Updated: 2026-12-29T12:13:39Z
+Updated: 2026-12-29T13:05:30Z
 Repo: browser-tab-mcp
+Evidence: Links removed 2026-12-30; release v1.19.1 (fa02ff8) deployed; doctor clear, chrome and chatgpt reconnect after reload and restart; fleet-stack, dotfiles, wm-stack and executive all DONE
 Started: 2026-12-26T15:08:05Z
+Ended: 2026-12-29T13:05:30Z
 
 Slug: template-cli-first-proposal
 Type: task
@@ -1022,6 +1024,18 @@ Definition: Done when a full test run leaves no new zsh behind, and the 20 lefto
 Created: 2026-12-29T12:26:22Z
 Updated: 2026-12-29T12:26:22Z
 Repo: app-control
+
+Slug: old-inbox-alias-drop
+Type: task
+Status: later
+Owner: app-control
+Title: Stop reading the old browser-tab-mcp inbox
+Line: On 12 January drop the inbox alias, if no one has written to the old inbox for 14 days
+Definition: Done when bus read --since 14d ag-in-browser-tab-mcp shows nothing new, the app-control:browser-tab-mcp pair is out of inbox_aliases with the other pairs kept, and executive and wm-stack are told.
+Created: 2026-12-29T13:05:31Z
+Updated: 2026-12-29T13:05:31Z
+Repo: app-control
+Due: 2027-01-12
 
 %rec: Comment
 %doc: A note on an item, by an agent or George. Append-only.
