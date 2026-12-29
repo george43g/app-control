@@ -306,3 +306,8 @@ Prefer sabotages that compile: rename a string, delete a `setTimeout` — not an
 Related: `dist/cli.js` is a **255-byte shim** that imports a hashed chunk
 (`dist/cli-<hash>.js`). Grepping `dist/cli.js` for your change finds nothing and proves
 nothing; grep the chunk, or trust the behavioural before/after.
+
+- **A link at an old folder does not protect an unpacked extension.** Chrome and
+  ChatGPT follow the link when the extension reloads and record the real path,
+  so without a manifest `key` the id changes and the token is lost. It looks fine
+  until the first reload (measured 2026-12-29, renaming to app-control).

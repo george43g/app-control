@@ -653,6 +653,10 @@ columns argued against for this consumer).
 
 ### Extension identity is a filesystem path — add a manifest `key`
 
+> **DONE 2026-12-29:** the key is in `public/manifest.json`, id `hhfagbgkodohojciojjohbihpbohklgm`.
+> The Windows copy at `D:\browser-tab-mcp\dist` changes id at its next refresh,
+> so George pastes its token once more then.
+
 Found during the Windows extension refresh (pc-server's catch, 2026-08-21):
 an unpacked extension with no `key` in its manifest derives its extension ID
 from the LOAD PATH. George's Windows copy lives at `D:\browser-tab-mcp\dist`

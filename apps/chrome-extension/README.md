@@ -33,6 +33,11 @@ select `apps/chrome-extension/dist`. Open the extension's **options**, paste
 the token from `browser-tab daemon token`, set the browser, **Save**. The
 toolbar icon shows the live status; a green dot = connected.
 
+The manifest's `key` fixes the extension id (`hhfagbgkodohojciojjohbihpbohklgm`), so moving
+the folder keeps the pairing. The key is public and has no stored private half.
+Changing it, or first updating a copy from before it was added, gives a new id:
+pair that browser again and remove the old, switched-off entry.
+
 The browser field defaults to **Auto**, which recognizes Safari and Edge and
 otherwise reports Chrome. ChatGPT Desktop Browser also reports Chrome, because
 its user agent and UA Client Hints both say so (measured 2026-12-14,
