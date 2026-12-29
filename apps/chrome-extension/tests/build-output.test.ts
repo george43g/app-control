@@ -8,6 +8,7 @@
  * package's turbo.json makes `test` depend on its own `build`.
  */
 
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,6 +22,7 @@ const read = (file: string): string => readFileSync(join(DIST, file), "utf8");
 interface Manifest {
   manifest_version: number;
   version: string;
+  key?: string;
   permissions?: string[];
   host_permissions?: string[];
   background?: { service_worker?: string; scripts?: string[]; type?: string };
@@ -32,6 +34,18 @@ interface Manifest {
 const manifest = (): Manifest => JSON.parse(read("manifest.json")) as Manifest;
 
 describe("built manifest.json", () => {
+  // Without a key the browser derives the id from the folder it loaded, so
+  // moving the repo gives a new id and loses the pairing token (2026-12-29).
+  // Changing the key does the same: every browser must then be paired again.
+  it("keeps one extension id whatever folder it is loaded from", () => {
+    const key = manifest().key ?? "";
+    const digest = createHash("sha256").update(Buffer.from(key, "base64")).digest("hex");
+    const id = [...digest.slice(0, 32)]
+      .map((c) => String.fromCharCode(97 + Number.parseInt(c, 16)))
+      .join("");
+    expect(id).toBe("hhfagbgkodohojciojjohbihpbohklgm");
+  });
+
   it("is present (run the extension build first)", () => {
     expect(
       existsSync(join(DIST, "manifest.json")),

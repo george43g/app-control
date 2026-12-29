@@ -43,6 +43,8 @@
       "outputs": ["dist/**", "!dist/**/*.test.*", "*.node", "index.js", "index.d.ts"],
       "inputs": [
         "src/**",
+        "public/**",
+        "scripts/build-entries.mjs",
         "vite.config.ts",
         "tsconfig.json",
         "package.json",
