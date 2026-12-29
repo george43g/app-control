@@ -1,7 +1,7 @@
 import { type ChildProcess, spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { killPrivateServer } from "@george43g/tmux-control/testing";
@@ -89,7 +89,16 @@ effectIt("built list reads a real throwaway tmux server (requires tmux on PATH)"
   expect(data.clients).toHaveLength(1);
   expect(data.clients[0]?.pid).toBeGreaterThan(0);
   expect(linked?.name).toBe("Agent| One");
-  expect(data.panes.some((pane) => pane.project === "browser-tab-mcp")).toBe(true);
+  // The project is the main checkout's folder name, even from a linked worktree.
+  // Ask git for it: a clone may have any name.
+  const commonDir = spawnSync(
+    "git",
+    ["-C", APP_DIR, "rev-parse", "--path-format=absolute", "--git-common-dir"],
+    { encoding: "utf8" },
+  ).stdout.trim();
+  const checkout = basename(dirname(commonDir));
+  expect(checkout).not.toBe("");
+  expect(data.panes.some((pane) => pane.project === checkout)).toBe(true);
 });
 
 effectIt(

@@ -6,8 +6,8 @@ Needs Node.js 24 or newer and pnpm 10. macOS and Windows are supported; the
 native module is optional.
 
 ```bash
-git clone https://github.com/george43g/browser-tab-mcp.git
-cd browser-tab-mcp
+git clone https://github.com/george43g/app-control.git
+cd app-control
 pnpm install && pnpm build
 cd apps/browser-tab-mcp && pnpm add -g .    # puts `browser-tab` on PATH
 browser-tab doctor                          # checks permissions and the daemon
