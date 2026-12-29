@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.19.1](https://github.com/george43g/app-control/compare/v1.19.0...v1.19.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **extension:** keep one id whatever folder it loads from ([#244](https://github.com/george43g/app-control/issues/244)) ([3e0e83f](https://github.com/george43g/app-control/commit/3e0e83f294c9a73028e40b95b5426b3ce15a1ace))
+
 ## [1.19.0](https://github.com/george43g/browser-tab-mcp/compare/v1.18.0...v1.19.0) (2026-12-26)
 
 
