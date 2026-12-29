@@ -1000,13 +1000,13 @@ Type: question
 Status: next
 Owner: browser-tab-mcp
 Title: Rename this repo to app-control: when can you spend about ten minutes?
-Line: Say go when you are at the Mac: I do the move, you certify the new bus key and type two commands.
-Definition: On go I rename the GitHub repo and move the folder, leaving a link. George certifies the new bus key, then types /cd and /rename here. If Chrome drops the extension, he reloads it.
+Line: Say go when you are at the Mac: I do the move and you type two commands.
+Definition: On go I rename the GitHub repo and move the folder, leaving a link. George types /cd and /rename here. If Chrome drops the extension, he reloads it. No bus key while signatures are off.
 Created: 2026-12-26T15:24:51Z
-Updated: 2026-12-26T15:24:51Z
+Updated: 2026-12-29T10:10:28Z
 Repo: browser-tab-mcp
 BlockedOn: george
-Asks: Say go when you have about ten minutes at the Mac (recommended: next time you sit down; nothing is waiting on it)
+Asks: Say go when you have about ten minutes at the Mac. You type two commands; no bus key is needed now.
 
 %rec: Comment
 %doc: A note on an item, by an agent or George. Append-only.
@@ -1254,3 +1254,13 @@ Item: ship-cli-first-run
 Author: browser-tab-mcp
 At: 2026-12-26T15:08:05Z
 Text: paused: browser-tab-mcp started repo-rename (one started item per owner)
+
+Item: rename-cutover-go
+Author: browser-tab-mcp
+At: 2026-12-29T10:10:24Z
+Text: George asked on 2026-12-29 what the bus key was for; that is a question, not the go. Fleet-stack 4f87462 turned signature checks off on gmac until the signing review, and posts no longer wait for a signer. So plan step 7's new key and certificate, and step 11's signed post, drop out of the cutover. If signing returns, dotfiles makes the key and George certifies it then.
+
+Item: rename-cutover-go
+Author: browser-tab-mcp
+At: 2026-12-29T10:12:08Z
+Text: George, 2026-12-29: "okay im caught up now - even though we switched it off, i would still get the new cert just in case (or try to) in case we switch it back on, or find a reason to reuse those certs. otherwise, go ahead". This is the go, and his yes to a new app-control bus key and certificate.

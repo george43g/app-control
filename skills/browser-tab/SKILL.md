@@ -2,7 +2,7 @@
 name: browser-tab
 description: "Browser TAB management from the command line with `browser-tab`: list, find, focus, open, move, group and close tabs and windows (Chrome, Brave, Chromium, Edge, Safari, ChatGPT desktop), read a tab's text, screenshot it, and get the yabai window id a tab lives in. Use when a task needs to know or change what is open in George's browsers, or when its daemon or extension misbehaves. Not for clicking, typing in or scripting pages; use a browser-automation tool for that."
 metadata:
-  owner: browser-tab-mcp
+  owner: app-control
   origin: fleet
 ---
 

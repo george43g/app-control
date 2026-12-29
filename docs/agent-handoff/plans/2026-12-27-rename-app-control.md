@@ -1,6 +1,7 @@
 # Rename the repo to app-control
 
-> **STATUS 2026-12-27 — LIVE.** George chose the name (`repo-new-name`). Item:
+> **STATUS 2026-12-29 — steps 1 to 7 done; the rest waits on George typing `/cd`
+> and `/rename` (step 9).** George chose the name (`repo-new-name`). Item:
 > `repo-rename`. Follow the fleet skill `renaming-agents-and-repos`; this page
 > holds only what is specific to this repo.
 
@@ -21,6 +22,7 @@ Checked 2026-12-27: `app-control` is unused as a GitHub repo, a folder in
 | ChatGPT's browser: load path not found in its preferences | probably the same | same |
 | `~/Library/LaunchAgents/com.george43g.browser-tab.plist` | daemon does not start | run `daemon install` from the new folder with the same node binary, `~/.local/share/mise/installs/node/24.15.0/bin/node` |
 | pnpm global links for both commands | commands vanish; wmd loses its map | `cd ~ && pnpm add -g` both new paths, with the machine's pnpm |
+| `~/Library/pnpm/browser-tab`, a July wrapper that comes before `~/Library/pnpm/bin` on the PATH | `browser-tab` stops working once the link goes; `pnpm add -g` does not touch it | done 2026-12-29: its four paths edited in place |
 | `external.conf`, `external-repos.conf`, `skills-lock.json` | the global `browser-tab` skill link dangles | fleet-stack |
 | `agent-launch/browser-tab-mcp.toml`; `scripts/claude-notify-focus.sh:81` | this agent cannot launch; click-to-focus loses its fallback | dotfiles |
 | `com.george.fleet-ledger-refresh.plist` names the old folder | none: paused, not loaded | fleet-stack regenerates it if it returns |

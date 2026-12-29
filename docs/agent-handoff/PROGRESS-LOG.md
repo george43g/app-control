@@ -3960,12 +3960,16 @@ Merge this PR, then run `mcpsync sync --scope project` and start `agents-md-spli
 
 ## Checkpoint · browser-tab-mcp · 2026-12-27
 
-Saved: 2026-12-26T15:07:32.908Z
+Saved: 2026-12-29T10:12:25.811Z
 
 If this file and the compaction summary disagree, this file is correct.
 
 ### State
 The CLI-first work is merged and live on gmac. What is left of George's /goal of 2026-12-26 is the rename to `app-control`.
+
+### Now
+
+- 2026-12-29T10:12Z Rename under way: George said go 2026-12-29 and wants the app-control bus cert too. Order: plans/2026-12-27-rename-app-control.md step 2 on. Undo is at its end.
 
 ### Constraints
 - George, 2026-12-26 (`repo-new-name`, `release-prs-after-cli-first`, `ship-cli-first`): rename only the repo, folder and agent; merge both release PRs without asking again.

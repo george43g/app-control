@@ -4,8 +4,8 @@
 
 **macOS browser-tab detection & management for window-manager stacks — daemon + MCP server + CLI + TUI from a single bin.**
 
-[![CI](https://github.com/george43g/browser-tab-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/george43g/browser-tab-mcp/actions/workflows/ci.yml)
-[![GitHub release](https://img.shields.io/github/v/release/george43g/browser-tab-mcp)](https://github.com/george43g/browser-tab-mcp/releases)
+[![CI](https://github.com/george43g/app-control/actions/workflows/ci.yml/badge.svg)](https://github.com/george43g/app-control/actions/workflows/ci.yml)
+[![GitHub release](https://img.shields.io/github/v/release/george43g/app-control)](https://github.com/george43g/app-control/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js >=24](https://img.shields.io/badge/node-%3E%3D24-brightgreen.svg)](https://nodejs.org)
 
@@ -26,8 +26,8 @@ Not published to npm — versioning is deliberately decoupled from distribution
 Install from source:
 
 ```bash
-git clone https://github.com/george43g/browser-tab-mcp.git
-cd browser-tab-mcp
+git clone https://github.com/george43g/app-control.git
+cd app-control
 pnpm install && pnpm build   # Node >=24, pnpm 10.x
 
 node apps/browser-tab-mcp/dist/cli.js --version   # the single bin

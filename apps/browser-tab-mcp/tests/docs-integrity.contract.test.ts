@@ -206,7 +206,7 @@ describe("docs integrity", () => {
     }
   });
 
-  it("skills/ holds only skills this repo owns (metadata.owner: browser-tab-mcp)", () => {
+  it("skills/ holds only skills this repo owns (metadata.owner: app-control)", () => {
     // George, 2026-12-06: a repo publishes only the skills it writes and
     // maintains. mcp-tool-author and pr-review-sop were scaffold copies that a
     // layout migration promoted into skills/; this keeps that from recurring.
@@ -214,7 +214,7 @@ describe("docs integrity", () => {
     const names = readdirSync(dir).filter((e) => !e.startsWith("."));
     expect(names.sort()).toEqual(["browser-tab", "tmux-control"]);
     for (const n of names) {
-      expect(read(`skills/${n}/SKILL.md`), n).toMatch(/^\s+owner: browser-tab-mcp$/m);
+      expect(read(`skills/${n}/SKILL.md`), n).toMatch(/^\s+owner: app-control$/m);
     }
   });
 

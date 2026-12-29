@@ -2,7 +2,7 @@
 name: tmux-control
 description: "See and arrange tmux from the command line with `tmux-control`: list sessions, windows and panes with what runs in each, find which terminal window (yabai id) shows a tmux client, and move, link, split, join, gather or lay out windows and panes with the effect checked. Use instead of parsing `tmux list-*`, and for any window or pane move, above all between grouped sessions such as gmac-fleet and fleet-agent, where plain `tmux move-window` fails. Not for typing into a pane or running a command in one; use plain tmux for that."
 metadata:
-  owner: browser-tab-mcp
+  owner: app-control
   origin: fleet
 ---
 
