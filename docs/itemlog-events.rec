@@ -1566,3 +1566,10 @@ Created: 2026-12-26T15:24:51Z
 Repo: browser-tab-mcp
 BlockedOn: george
 Asks: Say go when you have about ten minutes at the Mac (recommended: next time you sit down; nothing is waiting on it)
+
+Item: rename-cutover-go
+At: 2026-12-29T10:10:28Z
+Agent: browser-tab-mcp
+Line: Say go when you are at the Mac: I do the move and you type two commands.
+Definition: On go I rename the GitHub repo and move the folder, leaving a link. George types /cd and /rename here. If Chrome drops the extension, he reloads it. No bus key while signatures are off.
+Asks: Say go when you have about ten minutes at the Mac. You type two commands; no bus key is needed now.
