@@ -131,10 +131,10 @@ Ended: 2026-10-15T04:43:28Z
 Slug: parked-plans
 Type: info
 Status: later
-Owner: browser-tab-mcp
+Owner: app-control
 Title: Four plans parked after 30 days idle (cg-oscillation, selection-dsl, control-surface roadmap, phase-5)
 Created: 2026-10-15T04:43:28Z
-Updated: 2026-10-15T04:43:28Z
+Updated: 2026-12-29T12:13:36Z
 Repo: browser-tab-mcp
 
 Slug: chatgpt-auto-signal
@@ -271,10 +271,10 @@ Ended: 2026-10-15T05:29:07Z
 Slug: tmux-mapping-two-window-check
 Type: task
 Status: later
-Owner: browser-tab-mcp
+Owner: app-control
 Title: Verify the terminal-mapping tie-break with two kitty OS windows on different monitors (unit-tested only)
 Created: 2026-10-15T05:29:08Z
-Updated: 2026-10-15T05:29:09Z
+Updated: 2026-12-29T12:13:36Z
 Repo: browser-tab-mcp
 
 Slug: release-1-16-1
@@ -320,10 +320,10 @@ Ended: 2026-10-15T05:40:59Z
 Slug: daemon-slow-after-restart
 Type: incident
 Status: later
-Owner: browser-tab-mcp
+Owner: app-control
 Title: After deploy:local restarted the daemon (2026-10-15 ~16:39), 'daemon status' timed out (15s) or took 7-16s for ~4 minutes, then answered in <1s
 Created: 2026-10-15T05:45:52Z
-Updated: 2026-10-15T05:45:53Z
+Updated: 2026-12-29T12:13:37Z
 Repo: browser-tab-mcp
 
 Slug: browser-tab-worktree-sweep
@@ -408,11 +408,11 @@ Ended: 2026-10-20T12:06:42Z
 Slug: tmux-control-later-phases
 Type: task
 Status: later
-Owner: browser-tab-mcp
+Owner: app-control
 Title: Retain the unstarted tmux-control phases 5, 6, 7 and 9 from the live plan
 Definition: Recovery finding 2026-10-20: docs/agent-handoff/plans/2026-09-20-tmux-control-app.md header and section 12 say later phases have not started. Existing parked-plans covers four different browser plans, not this live tmux plan. Each phase needs George's go-ahead; phases 7 and 9 are not approved, phase 8 was withdrawn by D7. Preserve this remainder for review; this recovery authorizes no implementation.
 Created: 2026-10-20T12:06:43Z
-Updated: 2026-10-20T12:06:44Z
+Updated: 2026-12-29T12:13:38Z
 Repo: browser-tab-mcp
 
 Slug: repo-skills-root-layout
@@ -881,11 +881,11 @@ Ended: 2026-12-26T11:42:48Z
 Slug: repo-rename
 Type: task
 Status: started
-Owner: browser-tab-mcp
+Owner: app-control
 Title: Pick a new name for this repo
-Line: Propose a shorter name that covers reading app context and arranging windows
+Line: Repo, folder and session renamed to app-control; finish the relaunch, the notices and the old links
 Created: 2026-12-26T11:26:38Z
-Updated: 2026-12-26T15:08:05Z
+Updated: 2026-12-29T12:13:39Z
 Repo: browser-tab-mcp
 Started: 2026-12-26T15:08:05Z
 
@@ -997,16 +997,31 @@ Ended: 2026-12-26T14:52:35Z
 
 Slug: rename-cutover-go
 Type: question
-Status: next
+Status: done
 Owner: browser-tab-mcp
 Title: Rename this repo to app-control: when can you spend about ten minutes?
 Line: Say go when you are at the Mac: I do the move and you type two commands.
 Definition: On go I rename the GitHub repo and move the folder, leaving a link. George types /cd and /rename here. If Chrome drops the extension, he reloads it. No bus key while signatures are off.
 Created: 2026-12-26T15:24:51Z
-Updated: 2026-12-29T10:10:28Z
+Updated: 2026-12-29T10:16:08Z
 Repo: browser-tab-mcp
 BlockedOn: george
 Asks: Say go when you have about ten minutes at the Mac. You type two commands; no bus key is needed now.
+Answer: Go ahead, and get the new certificate too, in case signing comes back.
+AnsweredBy: george
+Evidence: George, 2026-12-29, in this session; GitHub repo renamed and folder moved
+Ended: 2026-12-29T10:16:08Z
+
+Slug: tmux-test-shells-leak
+Type: task
+Status: later
+Owner: app-control
+Title: The tmux tests leave shells running after they finish
+Line: 20 zsh processes from the 26 December test runs still run with no parent
+Definition: Done when a full test run leaves no new zsh behind, and the 20 leftovers are gone. Seen 2026-12-29: parent PID 1, cwd packages/tmux-control in the cli-first worktree.
+Created: 2026-12-29T12:26:22Z
+Updated: 2026-12-29T12:26:22Z
+Repo: app-control
 
 %rec: Comment
 %doc: A note on an item, by an agent or George. Append-only.
@@ -1264,3 +1279,28 @@ Item: rename-cutover-go
 Author: browser-tab-mcp
 At: 2026-12-29T10:12:08Z
 Text: George, 2026-12-29: "okay im caught up now - even though we switched it off, i would still get the new cert just in case (or try to) in case we switch it back on, or find a reason to reuse those certs. otherwise, go ahead". This is the go, and his yes to a new app-control bus key and certificate.
+
+Item: repo-rename
+Author: browser-tab-mcp
+At: 2026-12-29T10:16:04Z
+Text: 2026-12-29: plan steps 1 to 7 done. GitHub repo, folder, daemon and both commands are on app-control; both extensions reconnected; PR 243 carries the link edits. This session's BUS_AGENT is fixed at launch, so after /cd and /rename George also relaunches the pane with prefix+U, once dotfiles PR 131 has installed the new launch file.
+
+Item: repo-rename
+Author: browser-tab-mcp
+At: 2026-12-29T10:26:19Z
+Text: 2026-12-29: PR 243 merged (78fd7a4). The deploy after it failed: on reload both browsers followed the old-path link, gave the extension a new id and lost its pairing token. PR 244 fixes the id with a manifest key. After it merges George pairs each browser once. dotfiles is DONE (e5d8c23).
+
+Item: repo-rename
+Author: browser-tab-mcp
+At: 2026-12-29T12:10:18Z
+Text: 2026-12-29: PR 244 merged (3e0e83f) and deployed. George paired both browsers and certified the app-control key. Reloading both extensions afterwards kept them connected. Left: /cd, /rename, relaunch with prefix+U, bus-mail-migrate, item owners, the ag-all notice, and dropping the old-path link once fleet-stack is DONE.
+
+Item: repo-rename
+Author: app-control
+At: 2026-12-29T12:13:40Z
+Text: 2026-12-29: George typed /cd and /rename. The transcript moved and the session is named app-control, but bus whoami still says browser-tab-mcp, because the launch line set BUS_AGENT. The relaunch dry run resumes this session by id. Next: prefix+U, then check bus whoami, one bus post, PR the ledger, tell ag-all, and drop the old links once fleet-stack is DONE.
+
+Item: repo-rename
+Author: app-control
+At: 2026-12-29T12:26:23Z
+Text: 2026-12-29: George opened a new pane and process; bus whoami says app-control, one process and one fleet row. Sent all skill feedback to fleet-stack with his note (rename-skill-feedback) and told ag-all. Left: replies from fleet-stack (PR 341), wm-stack and executive, then remove the old-path links. The old alias and inbox end 2027-01-12.

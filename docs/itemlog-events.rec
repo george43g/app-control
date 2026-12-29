@@ -1573,3 +1573,53 @@ Agent: browser-tab-mcp
 Line: Say go when you are at the Mac: I do the move and you type two commands.
 Definition: On go I rename the GitHub repo and move the folder, leaving a link. George types /cd and /rename here. If Chrome drops the extension, he reloads it. No bus key while signatures are off.
 Asks: Say go when you have about ten minutes at the Mac. You type two commands; no bus key is needed now.
+
+Item: rename-cutover-go
+At: 2026-12-29T10:16:08Z
+Agent: browser-tab-mcp
+Status: done
+Answer: Go ahead, and get the new certificate too, in case signing comes back.
+AnsweredBy: george
+Evidence: George, 2026-12-29, in this session; GitHub repo renamed and folder moved
+
+Item: parked-plans
+At: 2026-12-29T12:13:36Z
+Agent: app-control
+Owner: app-control
+
+Item: tmux-mapping-two-window-check
+At: 2026-12-29T12:13:36Z
+Agent: app-control
+Owner: app-control
+
+Item: daemon-slow-after-restart
+At: 2026-12-29T12:13:37Z
+Agent: app-control
+Owner: app-control
+
+Item: tmux-control-later-phases
+At: 2026-12-29T12:13:38Z
+Agent: app-control
+Owner: app-control
+
+Item: repo-rename
+At: 2026-12-29T12:13:38Z
+Agent: app-control
+Owner: app-control
+
+Item: repo-rename
+At: 2026-12-29T12:13:39Z
+Agent: app-control
+Line: Repo, folder and session renamed to app-control; finish the relaunch, the notices and the old links
+
+Item: tmux-test-shells-leak
+At: 2026-12-29T12:26:22Z
+Agent: app-control
+Type: task
+Status: later
+Owner: app-control
+Title: The tmux tests leave shells running after they finish
+Line: 20 zsh processes from the 26 December test runs still run with no parent
+Definition: Done when a full test run leaves no new zsh behind, and the 20 leftovers are gone. Seen 2026-12-29: parent PID 1, cwd packages/tmux-control in the cli-first worktree.
+Created: 2026-12-29T12:26:22Z
+Repo: app-control
